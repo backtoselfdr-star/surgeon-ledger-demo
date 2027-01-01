@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadWorks | Daily Site Log</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #edf3f5;
+  font-family: Arial, sans-serif;
+  color: #183247;
+}
+
+.app {
+  max-width: 520px;
+  margin: auto;
+  padding: 15px;
+}
+
+header {
+  background: #172e46;
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+}
+
+header small {
+  color: #8fe0d5;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 26px;
+}
+
+header p {
+  color: #d4e2ea;
+}
+
+.progress {
+  height: 9px;
+  background: #d4e4e7;
+  border-radius: 10px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #087e82;
+  width: 14.28%;
+  transition: width .25s;
+}
+
+.step-count {
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #087e82;
+}
+
+section {
+  display: none;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 12px;
+  border: 1px solid #dce7eb;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9cbd2;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 85px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add {
+  background: #e1f2ef;
+  color: #087e82;
+  margin-top: 15px;
+}
+
+.remove {
+  background: #fbe8e5;
+  color: #a33c35;
+  padding: 7px 10px;
+  margin-top: 10px;
+}
+
+.entry {
+  background: #f3f8f9;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.navigation button {
+  flex: 1;
+}
+
+.back {
+  background: #dce7ec;
+  color: #183247;
+}
+
+.next, .download {
+  background: #087e82;
+  color: white;
+}
+
+.download {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.note {
+  background: #fff1d6;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.summary {
+  background: #e8f5f2;
+  padding: 15px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#error {
+  color: #a52d29;
+  font-size: 13px;
+}
+
+@media (max-width: 400px) {
+  .app {
+    padding: 10px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #101e2a;
+    color: #edf5f7;
+  }
+
+  section {
+    background: #1b3040;
+    border-color: #425a68;
+  }
+
+  input, select, textarea {
+    background: #172b39;
+    color: white;
+    border-color: #58707d;
+  }
+
+  .entry {
+    background: #29404d;
+  }
+
+  .summary {
+    background: #174440;
+  }
+
+  .note {
+    background: #49391f;
+    color: #ffe1a7;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <small>ROADWORKS • FIELD OPERATIONS</small>
+  <h1>Daily Site Log</h1>
+  <p>One step at a time. One clear report.</p>
+</header>
+
+<div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="step-count" id="stepCount">
+  Step 1 of 7
+</div>
+
+<form id="siteForm">
+
+<!-- STEP 1 -->
+<section class="active">
+  <h2>📍 Site Details</h2>
+
+  <label>Work Date *</label>
+  <input type="date" id="date" required>
+
+  <label>Project</label>
+  <select id="project">
+    <option>Indian Bazaar Road</option>
+    <option>Other Project</option>
+  </select>
+
+  <label>Location / Chainage</label>
+  <input id="location" placeholder="e.g. Chainage 0+250">
+
+  <label>Supervisor *</label>
+  <input id="supervisor" placeholder="Supervisor name" required>
+
+  <label>Weather</label>
+  <select id="weather">
+    <option value="">Select weather</option>
+    <option>Sunny</option>
+    <option>Cloudy</option>
+    <option>Rain</option>
+    <option>Other</option>
+  </select>
+</section>
+
+<!-- STEP 2 -->
+<section>
+  <h2>🏗️ Work Completed</h2>
+  <p>Record each activity separately.</p>
+
+  <div id="activities"></div>
+
+  <button type="button" class="add"
+    onclick="addEntry('activities')">
+    + Add Activity
+  </button>
+</section>
+
+<!-- STEP 3 -->
+<section>
+  <h2>👷 Labour Attendance</h2>
+
+  <div id="labour"></div>
+
+  <button type="button" class="add"
+    onclick="addEntry('labour')">
+    + Add Labour Team
+  </button>
+</section>
+
+<!-- STEP 4 -->
+<section>
+  <h2>📦 Materials</h2>
+  <p>Separate quantities received from quantities used.</p>
+
+  <div id="materials"></div>
+
+  <button type="button" class="add"
+    onclick="addEntry('materials')">
+    + Add Material
+  </button>
+</section>
+
+<!-- STEP 5 -->
+<section>
+  <h2>🚜 Equipment</h2>
+
+  <div id="equipment"></div>
+
+  <button type="button" class="add"
+    onclick="addEntry('equipment')">
+    + Add Machine
+  </button>
+
+  <div class="note">
+    Productive hours are not necessarily the same
+    as billed machine hours.
+  </div>
+</section>
+
+<!-- STEP 6 -->
+<section>
+  <h2>📋 Issues & Evidence</h2>
+
+  <label>Delays / Incidents</label>
+  <textarea id="delays"></textarea>
+
+  <label>Photo / Delivery Note References</label>
+  <textarea id="evidence"></textarea>
+
+  <label>Next-Day Priorities</label>
+  <textarea id="notes"></textarea>
+</section>
+
+<!-- STEP 7 -->
+<section>
+  <h2>✅ Review & Save</h2>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="note">
+    This demonstration downloads reports to your device.
+    It does not automatically send data to the
+    RoadWorks management dashboard.
+  </div>
+
+  <button type="button" class="download"
+    onclick="downloadReport()">
+    Download Completed Report
+  </button>
+</section>
+
+<p id="error" role="alert"></p>
+
+<div class="navigation">
+  <button type="button" class="back"
+    id="backBtn" onclick="previousStep()">
+    ← Back
+  </button>
+
+  <button type="button" class="next"
+    id="nextBtn" onclick="nextStep()">
+    Continue →
+  </button>
+</div>
+
+</form>
+</div>
+
+<script>
+let currentStep = 0;
+
+const sections = document.querySelectorAll("section");
+
+const fields = {
+  activities: [
+    ["activity", "Activity"],
+    ["description", "Description"],
+    ["planned", "Planned Quantity", "number"],
+    ["completed", "Completed Quantity", "number"],
+    ["unit", "Unit"]
+  ],
+  labour: [
+    ["trade", "Team / Trade"],
+    ["workers", "Number of Workers", "number"],
+    ["hours", "Hours Worked", "number"]
+  ],
+  materials: [
+    ["item", "Material"],
+    ["received", "Quantity Received", "number"],
+    ["used", "Quantity Used", "number"],
+    ["unit", "Unit"],
+    ["reference", "Delivery Note"]
+  ],
+  equipment: [
+    ["asset", "Machine ID"],
+    ["type", "Machine Type"],
+    ["available", "Available Hours", "number"],
+    ["working", "Productive Hours", "number"],
+    ["standby", "Standby Hours", "number"],
+    ["breakdown", "Breakdown Hours", "number"],
+    ["fuel", "Fuel Litres", "number"]
+  ]
+};
+
+function addEntry(type) {
+  const container = document.getElementById(type);
+  const entry = document.createElement("div");
+  entry.className = "entry";
+
+  fields[type].forEach(([key, label, fieldType]) => {
+    const fieldLabel = document.createElement("label");
+    fieldLabel.textContent = label;
+
+    const input = document.createElement("input");
+    input.dataset.key = key;
+    input.type = fieldType || "text";
+    input.placeholder = label;
+
+    if (fieldType === "number") {
+      input.min = "0";
+      input.step = "any";
+    }
+
+    entry.appendChild(fieldLabel);
+    entry.appendChild(input);
+  });
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "remove";
+  remove.textContent = "Remove";
+  remove.onclick = () => entry.remove();
+
+  entry.appendChild(remove);
+  container.appendChild(entry);
+}
+
+function getEntries(type) {
+  return [...document.querySelectorAll(
+    "#" + type + " .entry"
+  )].map(entry => {
+    const result = {};
+
+    entry.querySelectorAll("input").forEach(input => {
+      result[input.dataset.key] =
+        input.type === "number"
+          ? (input.value === "" ? null : Number(input.value))
+          : input.value.trim();
+    });
+
+    return result;
+  }).filter(row =>
+    Object.values(row).some(v => v !== "" && v !== null)
+  );
+}
+
+function collectReport() {
+  const value = id =>
+    document.getElementById(id).value.trim();
+
+  return {
+    date: value("date"),
+    project: value("project"),
+    location: value("location"),
+    supervisor: value("supervisor"),
+    weather: value("weather"),
+    activities: getEntries("activities"),
+    labour: getEntries("labour"),
+    materials: getEntries("materials"),
+    equipment: getEntries("equipment"),
+    delays: value("delays"),
+    evidence: value("evidence"),
+    notes: value("notes")
+  };
+}
+
+function validateStep() {
+  if (currentStep === 0) {
+    if (!document.getElementById("date").value ||
+        !document.getElementById("supervisor").value.trim()) {
+      return "Please enter the work date and supervisor.";
+    }
+  }
+
+  const inputs = sections[currentStep]
+    .querySelectorAll('input[type="number"]');
+
+  for (const input of inputs) {
+    if (input.value !== "" &&
+        (!input.checkValidity() ||
+         !Number.isFinite(Number(input.value)))) {
+      return "Please enter valid, non-negative quantities.";
+    }
+  }
+
+  if (currentStep === 4) {
+    for (const machine of getEntries("equipment")) {
+      const a = machine.available;
+      const w = machine.working;
+      const s = machine.standby;
+      const b = machine.breakdown;
+
+      if (a !== null && w !== null && w > a) {
+        return "Productive hours cannot exceed available hours.";
+      }
+
+      if ([a, w, s, b].every(v => v !== null) &&
+          w + s + b > a) {
+        return "Machine hours exceed available hours.";
+      }
+    }
+  }
+
+  return "";
+}
+
+function updateStep() {
+  sections.forEach((section, index) => {
+    section.classList.toggle(
+      "active", index === currentStep
+    );
+  });
+
+  document.getElementById("stepCount").textContent =
+    `Step ${currentStep + 1} of ${sections.length}`;
+
+  document.getElementById("progressBar").style.width =
+    ((currentStep + 1) / sections.length * 100) + "%";
+
+  document.getElementById("backBtn").style.display =
+    currentStep === 0 ? "none" : "block";
+
+  document.getElementById("nextBtn").style.display =
+    currentStep === sections.length - 1
+      ? "none" : "block";
+
+  document.getElementById("error").textContent = "";
+
+  if (currentStep === sections.length - 1) {
+    const r = collectReport();
+
+    document.getElementById("summary").textContent =
+      `Project: ${r.project}
+Date: ${r.date}
+Supervisor: ${r.supervisor}
+Location: ${r.location || "Not entered"}
+
+Activities: ${r.activities.length}
+Labour teams: ${r.labour.length}
+Materials: ${r.materials.length}
+Machines: ${r.equipment.length}
+
+Delays: ${r.delays || "None recorded"}
+Evidence: ${r.evidence || "Not entered"}
+Next priorities: ${r.notes || "Not entered"}`;
+  }
+}
+
+function nextStep() {
+  const error = validateStep();
+
+  if (error) {
+    document.getElementById("error").textContent = error;
+    return;
+  }
+
+  if (currentStep < sections.length - 1) {
+    currentStep++;
+    updateStep();
+  }
+}
+
+function previousStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    updateStep();
+  }
+}
+
+function downloadReport() {
+  const report = collectReport();
+
+  const blob = new Blob(
+    [JSON.stringify({
+      schema: "RoadWorks-Daily-v1",
+      ...report
+    }, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download =
+    `RoadWorks_${report.date || "undated"}_Site_Report.json`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+document.getElementById("siteForm")
+  .addEventListener("submit", e => e.preventDefault());
+
+addEntry("activities");
+updateStep();
+</script>
+
+</body>
+</html>
